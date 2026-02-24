@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EventGO Modern</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#F8FAFC;
+    color:#1E293B;
+}
+
+/* HEADER */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 50px;
+    background:#2563EB;
+    color:white;
+}
+
+.logo{
+    font-size:26px;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+    font-weight:bold;
+}
+
+/* HERO */
+.hero{
+    position:relative;
+    height:350px;
+    overflow:hidden;
+}
+
+.hero img{
+    width:100%;
+    height:350px;
+    object-fit:cover;
+    display:none;
+}
+
+.hero img.active{
+    display:block;
+}
+
+.hero-text{
+    position:absolute;
+    top:30%;
+    left:10%;
+    color:white;
+    background:rgba(0,0,0,0.5);
+    padding:20px;
+    border-radius:10px;
+}
+
+/* SEARCH SECTION */
+.search{
+    padding:30px;
+    background:white;
+    text-align:center;
+}
+
+.search input{
+    padding:8px;
+    width:200px;
+}
+
+.search button{
+    padding:8px 15px;
+    background:#FF6B6B;
+    border:none;
+    color:white;
+    cursor:pointer;
+}
+
+.search-result{
+    margin-top:10px;
+    color:#FF6B6B;
+}
+
+/* EVENTS */
+.events{
+    padding:40px;
+}
+
+.event-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:10px;
+    box-shadow:0 4px 8px rgba(0,0,0,0.1);
+    padding:15px;
+}
+
+.card img{
+    width:100%;
+    border-radius:8px;
+}
+
+.card button{
+    margin-top:10px;
+    padding:8px 15px;
+    background:#2563EB;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+/* AUTH */
+.auth{
+    padding:40px;
+    background:#1E293B;
+    color:white;
+    text-align:center;
+}
+
+.tabs button{
+    padding:8px 20px;
+    margin:5px;
+    border:none;
+    background:#FF6B6B;
+    color:white;
+    cursor:pointer;
+}
+
+.form{
+    display:none;
+    margin-top:20px;
+}
+
+.form input{
+    display:block;
+    margin:10px auto;
+    padding:8px;
+    width:250px;
+}
+
+.form button{
+    padding:8px 15px;
+    background:#2563EB;
+    border:none;
+    color:white;
+}
+
+.error{
+    color:#FF6B6B;
+    font-size:13px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    header{
+        flex-direction:column;
+    }
+}
+</style>
+
+<script>
+/* HERO SLIDER */
+let slideIndex=0;
+function showSlides(){
+    let slides=document.querySelectorAll(".hero img");
+    slides.forEach(s=>s.classList.remove("active"));
+    slideIndex++;
+    if(slideIndex>slides.length){slideIndex=1;}
+    slides[slideIndex-1].classList.add("active");
+    setTimeout(showSlides,3000);
+}
+window.onload=showSlides;
+
+/* SEARCH BY DATE */
+function searchEvent(){
+    let input=document.getElementById("searchDate").value;
+    let result=document.getElementById("searchResult");
+
+    let events=["2026-03-12","2026-04-20","2026-05-05"];
+
+    if(events.includes(input)){
+        result.innerHTML="Event available on selected date!";
+    }else{
+        result.innerHTML="No events found for this date.";
+    }
+}
+
+/* TABS */
+function showTab(id){
+    document.getElementById("loginForm").style.display="none";
+    document.getElementById("signupForm").style.display="none";
+    document.getElementById(id).style.display="block";
+}
+
+/* VALIDATION (Different Error) */
+function validateLogin(){
+    let email=document.getElementById("loginEmail").value;
+    let pass=document.getElementById("loginPass").value;
+    let error=document.getElementById("loginError");
+
+    if(email==""){
+        error.innerHTML="Email required";
+        return false;
+    }
+
+    // INTENTIONAL ERROR:
+    // Password must be exactly 6 characters (wrong requirement)
+    if(pass.length != 6){
+        error.innerHTML="Password must be exactly 6 characters";
+        return false;
+    }
+
+    alert("Login Successful");
+    return false;
+}
+
+function validateSignup(){
+    let pass=document.getElementById("signupPass").value;
+    let confirm=document.getElementById("confirmPass").value;
+    let error=document.getElementById("signupError");
+
+    if(pass!=confirm){
+        error.innerHTML="Passwords do not match";
+        return false;
+    }
+
+    alert("Signup Successful");
+    return false;
+}
+</script>
+
+</head>
+<body>
+
+<header>
+<div class="logo">EventGO</div>
+<nav>
+<a href="#">Home</a>
+<a href="#events">Events</a>
+<a href="#auth">Login</a>
+</nav>
+</header>
+
+<section class="hero">
+<img src="https://picsum.photos/1200/350?festival">
+<img src="https://picsum.photos/1200/350?conference">
+<img src="https://picsum.photos/1200/350?sports">
+<div class="hero-text">
+<h2>Discover Amazing Events</h2>
+<p>Book tickets instantly</p>
+</div>
+</section>
+
+<section class="search">
+<h3>Search Events by Date</h3>
+<input type="date" id="searchDate">
+<button onclick="searchEvent()">Search</button>
+<div id="searchResult" class="search-result"></div>
+</section>
+
+<section class="events" id="events">
+<h2>Upcoming Events</h2>
+<div class="event-grid">
+
+<div class="card">
+<img src="https://picsum.photos/300/200?music">
+<h3>Music Carnival</h3>
+<p>Date: 2026-03-12</p>
+<p>$50</p>
+<button>Book Now</button>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/300/200?business">
+<h3>Business Expo</h3>
+<p>Date: 2026-04-20</p>
+<p>$40</p>
+<button>Book Now</button>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/300/200?marathon">
+<h3>City Marathon</h3>
+<p>Date: 2026-05-05</p>
+<p>$25</p>
+<button>Book Now</button>
+</div>
+
+</div>
+</section>
+
+<section class="auth" id="auth">
+<h2>Member Access</h2>
+
+<div class="tabs">
+<button onclick="showTab('loginForm')">Login</button>
+<button onclick="showTab('signupForm')">Sign Up</button>
+</div>
+
+<div id="loginForm" class="form" style="display:block;">
+<input type="text" id="loginEmail" placeholder="Email">
+<input type="password" id="loginPass" placeholder="Password">
+<div id="loginError" class="error"></div>
+<button onclick="validateLogin()">Login</button>
+</div>
+
+<div id="signupForm" class="form">
+<input type="text" placeholder="Full Name">
+<input type="email" placeholder="Email">
+<input type="password" id="signupPass" placeholder="Password">
+<input type="password" id="confirmPass" placeholder="Confirm Password">
+<div id="signupError" class="error"></div>
+<button onclick="validateSignup()">Sign Up</button>
+</div>
+
+</section>
+
+</body>
+</html>
